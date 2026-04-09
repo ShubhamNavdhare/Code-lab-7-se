@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Demo Page</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #111827, #1f2937);
+      color: #ffffff;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    button {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Interactive HTML Demo</h1>
+    <p>This page shows a simple layout with basic interactivity.</p>
+
+    <button onclick="generateText()">Generate Message</button>
+    <p id="output" style="margin-top:10px; color:#cbd5e1;">
+      Click the button to see a message.
+    </p>
+
+    <div class="grid-layout">
+
+      <div class="box">
+        <h3>Did You Know?</h3>
+        <p>Octopuses have three hearts and blue blood.</p>
+      </div>
+
+      <div class="box">
+        <h3>Tip</h3>
+        <p>Using variables in CSS helps manage themes easily.</p>
+      </div>
+
+      <div class="box">
+        <h3>Technologies</h3>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Color Generator</h3>
+        <p id="colorCode">#ffffff</p>
+        <button onclick="generateColor()" style="background:#22c55e; margin-top:5px;">
+          Generate Color
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function generateText() {
+      document.getElementById("output").textContent =
+        "✨ Generated text: " + new Date().toLocaleTimeString();
+    }
+
+    function generateColor() {
+      let randomColor = Math.floor(Math.random() * 16777215)
+        .toString(16)
+        .padStart(6, "0");
+
+      let finalColor = "#" + randomColor;
+
+      document.getElementById("colorCode").textContent = finalColor;
+      document.getElementById("colorCode").style.color = finalColor;
+    }
+  </script>
+
+</body>
+</html>
